@@ -1,46 +1,29 @@
 import type { Metadata } from "next";
 
-import {
-  Cormorant_Garamond,
-  Manrope,
-} from "next/font/google";
+// ========================================
+// WEBSITE FONTS — SELF-HOSTED
+// ========================================
+
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/cormorant-garamond/600-italic.css";
+import "@fontsource/cormorant-garamond/700-italic.css";
+
+import "@fontsource-variable/manrope";
+
+// ========================================
+// GLOBAL COMPONENTS
+// ========================================
 
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
 import "./globals.css";
-
-// ========================================
-// WEBSITE FONTS
-// ========================================
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-
-  weight: [
-    "400",
-    "500",
-    "600",
-    "700",
-  ],
-
-  style: [
-    "normal",
-    "italic",
-  ],
-
-  variable: "--font-cormorant",
-
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-
-  variable: "--font-manrope",
-
-  display: "swap",
-});
 
 // ========================================
 // WEBSITE METADATA
@@ -71,9 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en">
 
-      <body
-        className={`${cormorant.variable} ${manrope.variable} flex min-h-screen flex-col antialiased`}
-      >
+      <body className="flex min-h-screen flex-col antialiased">
 
         {/* Global Navigation */}
 
