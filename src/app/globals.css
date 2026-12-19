@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/* ========================================
+   ROOT DESIGN TOKENS
+======================================== */
+
+:root {
+  --background: #f5f1e8;
+  --foreground: #282c29;
+
+  --forest: #142e29;
+  --dark: #101412;
+  --ivory: #f5f1e8;
+  --gold: #c5a574;
+  --stone: #e4ded3;
+  --charcoal: #282c29;
+}
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-forest: var(--forest);
+  --color-dark: var(--dark);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-stone: var(--stone);
+  --color-charcoal: var(--charcoal);
+
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   GLOBAL TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+}
+
+/* ========================================
+   BUTTONS AND LINKS
+======================================== */
+
+button {
+  cursor: pointer;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* ========================================
+   GLOBAL SECTION SPACING
+======================================== */
+
+.section-padding {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+/* ========================================
+   GLOBAL NAVIGATION SCROLL OFFSET
+======================================== */
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+#hero {
+  scroll-margin-top: 0;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--forest);
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   HERO SLIDESHOW PROGRESS
+======================================== */
+
+.hero-slide-progress {
+  width: 100%;
+  transform-origin: left;
+  animation: hero-progress 8s linear forwards;
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ========================================
+   EXPLORER'S ATLAS
+======================================== */
+
+.atlas-marker-glow {
+  animation: atlas-marker-pulse 2.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes atlas-marker-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+}
+
+/* ========================================
+   MAP KEYBOARD ACCESSIBILITY
+======================================== */
+
+.rsm-marker g[role="button"]:focus-visible,
+.rsm-marker[role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  #hero {
+    scroll-margin-top: 0;
+  }
+}
+
+/* ========================================
+   EXPEDITION ROUTE MAP
+======================================== */
+
+.journey-route-line {
+  animation: journey-route-flow 24s linear infinite;
+}
+
+@keyframes journey-route-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+/* ========================================
+   JOURNEY MAP GEOGRAPHY INTERACTIONS
+======================================== */
+
+.journey-geography {
+  fill: #28463d;
+  outline: none;
+  transition: fill 250ms ease;
+}
+
+.journey-geography:hover {
+  fill: #36584b;
+}
+
+.journey-geography:active {
+  fill: #28463d;
+}
+
+/* ========================================
+   ACTIVE ROUTE MARKER
+======================================== */
+
+.journey-marker-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: journey-marker-pulse
+    2.8s ease-in-out infinite;
+}
+
+@keyframes journey-marker-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+}
+
+/* ========================================
+   ROUTE MAP KEYBOARD ACCESSIBILITY
+======================================== */
+
+#journey-route g[role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-slide-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .atlas-marker-glow {
+    animation: none;
+  }
+
+  .journey-route-line {
+    animation: none;
+  }
+
+  .journey-marker-pulse {
+    animation: none;
+  }
+
+  .journey-geography {
+    transition: none;
+  }
+}
+/* ========================================
+   OUR STORY PAGE
+======================================== */
+
+#story-hero {
+  scroll-margin-top: 0;
+}
+
+#our-beginning,
+#brand-meaning,
+#travel-philosophy,
+#story-gallery,
+#our-difference,
+#story-cta {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 768px) {
+  #our-beginning,
+  #brand-meaning,
+  #travel-philosophy,
+  #story-gallery,
+  #our-difference,
+  #story-cta {
+    scroll-margin-top: 80px;
+  }
+}
+/* ========================================
+   DESTINATION ATLAS GEOGRAPHY
+======================================== */
+
+.atlas-geography {
+  transition: fill 0.25s ease;
+}
+
+.atlas-geography:hover {
+  fill: #36584b;
+}
+
+.atlas-geography:active {
+  fill: #426354;
+}
+
+.atlas-geography:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-geography {
+    transition: none;
+  }
+}
